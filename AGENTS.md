@@ -148,9 +148,24 @@ Build a specific plugin: `yarn workspace @grafana-plugins/<name> dev`
 ### Prerequisites
 
 - **Node.js v24.x** (see `.nvmrc` for exact version). Use `nvm install` / `nvm use` to match.
-- **Go 1.25.7** (see `go.mod`). Pre-installed in the VM.
+- **Go 1.26.3** (see `go.mod`). Install from `https://dl.google.com/go/go1.26.3.linux-amd64.tar.gz` into `/usr/local/go`.
 - **Yarn 4.11.0** via corepack (bundled in `.yarn/releases/`). Run `corepack enable` if `yarn` is not found.
 - **GCC** required for CGo/SQLite compilation of the backend.
+
+### Go module proxy workaround
+
+The Cloud Agent VM blocks `storage.googleapis.com` (TLS reset). The Go module proxy (`proxy.golang.org`) redirects `.zip` downloads to GCS, which fails. Workaround: run a local Python proxy that rewrites the GCS redirect to `commondatastorage.googleapis.com` (which is reachable).
+
+```bash
+# Start local proxy (keeps running in background):
+python3 /tmp/goproxy.py &
+# Then set Go env:
+export GOPROXY='http://127.0.0.1:8484,direct'
+export GOTOOLCHAIN=local
+export PATH=/usr/local/go/bin:$PATH
+```
+
+The proxy script lives at `/tmp/goproxy.py`. If missing, recreate it: intercept proxy.golang.org 302 responses and replace `storage.googleapis.com` with `commondatastorage.googleapis.com` in the redirect URL, then fetch and serve the zip.
 
 ### Running services
 
