@@ -8609,6 +8609,9 @@
     "get-matches-metadata": {
       "matches": "0 matches"
     },
+    "graph": {
+      "expand": "Expand graph"
+    },
     "legacy-create-span-link-factory": {
       "text": {
         "tags": "Tags"
