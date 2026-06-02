@@ -103,6 +103,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
     width: '90vw',
     height: '90vh',
     maxWidth: '90vw',
+    maxHeight: '90vh',
   }),
   modalContent: css({
     display: 'flex',
